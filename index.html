@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rawan loves Hossam 💕💕💕💕💕</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(180deg,#ffe4ef,#ffd6e7,#ffeaf3);
+}
+
+/* loader */
+.loader{
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  gap:8px;
+}
+
+.emoji{
+  font-size:48px;
+  animation:pulse 1.2s infinite;
+}
+
+.dots{
+  letter-spacing:6px;
+  opacity:.4;
+}
+
+/* CARD */
+.card{
+  width:450px;          /* 👈 كبرنا الكارت سنة */
+  max-width:95%;
+  background:#fff;
+  border-radius:40px;
+  padding:65px 34px;
+  text-align:center;
+  box-shadow:0 30px 70px rgba(0,0,0,.15);
+  position:relative;
+  display:none;
+}
+
+/* CAT */
+.cat{
+  font-size:42px;
+  animation:catBounce 1.6s ease-in-out infinite;
+}
+
+@keyframes catBounce{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-8px)}
+}
+
+/* QUESTION */
+.question h2{
+  color:#e83d7f;
+  font-size:24px;
+  font-weight:700;
+  margin:30px 0 42px;
+}
+
+.buttons{
+  position:relative;
+  height:82px;
+}
+
+.yes{
+  background:linear-gradient(135deg,#ff4f8b,#ff8fab);
+  color:#fff;
+  border:none;
+  padding:18px 52px;
+  border-radius:45px;
+  font-size:21px;
+  font-weight:600;
+  cursor:pointer;
+  box-shadow:0 12px 30px rgba(255,105,150,.5);
+  position:relative;
+  z-index:2;
+}
+
+.no{
+  position:absolute;
+  right:0;
+  top:10px;
+  background:#fff;
+  border:none;
+  padding:8px 18px;
+  border-radius:22px;
+  font-size:13px;
+  color:#d81b60;   /* 👈 بينك غامق خفيف */
+  opacity:.55;
+  box-shadow:0 6px 18px rgba(0,0,0,.15);
+  cursor:pointer;
+  transition:all .3s ease;
+  z-index:1;
+}
+
+#msg{
+  margin-top:68px;
+  font-size:14px;
+  color:#999;
+  min-height:22px;
+}
+
+/* FINAL */
+.final h1{
+  color:#e83d7f;
+  font-size:36px;
+  margin-bottom:6px;
+}
+
+.bigHeart{
+  font-size:55px;
+  margin:6px 0 22px;
+  animation:pulse 1.4s infinite;
+}
+
+.message{
+  font-size:15px;
+  line-height:1.8;
+  color:#555;
+}
+
+.photo{
+  width:85%;        /* 👈 صغرنا الصورة */
+  border-radius:22px;
+  margin-top:22px;
+}
+
+.from{
+  margin-top:28px;
+  font-size:13px;
+  color:#999;
+}
+
+/* SPARKLES */
+.sparkle{
+  position:absolute;
+  font-size:20px;
+  opacity:0;
+  animation:twinkle 3s infinite;
+  pointer-events:none;
+}
+
+@keyframes twinkle{
+  0%{opacity:0;transform:scale(.8)}
+  50%{opacity:1;transform:scale(1.2)}
+  100%{opacity:0;transform:scale(.8)}
+}
+
+@keyframes pulse{
+  0%{transform:scale(1)}
+  50%{transform:scale(1.15)}
+  100%{transform:scale(1)}
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div class="loader" id="loader">
+  <div class="emoji">💌</div>
+  <div class="dots">•••</div>
+</div>
+
+<!-- QUESTION CARD -->
+<div class="card question" id="questionCard">
+  <div class="cat">🐱</div>
+
+  <h2>Nono, Noni, will you be my Valentine 💕?</h2>
+
+  <div class="buttons">
+    <button class="yes" onclick="yesClick()">Yes!💕</button>
+    <button class="no" id="noBtn" onmouseover="moveNo()">No</button>
+  </div>
+
+  <div id="msg"></div>
+</div>
+
+<!-- FINAL CARD -->
+<div class="card final" id="finalCard">
+  <h1>YAY!!!</h1>
+  <div class="bigHeart">💖</div>
+
+  <div class="message">
+    I don’t need a special day to choose you 💖<br>
+    Every day with you makes me feel how lucky I am to <br>
+    have you as my partner, my best friend, a dad, and the life you share with me 🤭
+  </div>
+
+  <img class="photo"
+  src="https://i.postimg.cc/KvxQhsSx/IMG_0643.jpg">
+
+  <div class="from">From Ranrona, to Noniii 💕</div>
+</div>
+
+<script>
+let count=0;
+const messages=[
+"No is playing hard to get 🤔",
+"Hmm.. maybe it’s a sign?",
+"Still trying? 😉",
+"It’s not giving up easily 🥰",
+"Your heart already knows the answer 💞",
+"Just say yes already!"
+];
+
+setTimeout(()=>{
+  loader.style.display="none";
+  questionCard.style.display="block";
+},2000);
+
+function moveNo(){
+  count++;
+  const btn=document.getElementById("noBtn");
+  const x=Math.random()*200-100;
+  const y=Math.random()*60-30;
+
+  if(count >= messages.length){
+    btn.style.transform="translate(0,0)";
+    btn.style.zIndex="0";
+  }else{
+    btn.style.transform=`translate(${x}px,${y}px)`;
+  }
+
+  msg.innerText=messages[Math.min(count-1,messages.length-1)];
+}
+
+function yesClick(){
+  questionCard.style.display="none";
+  loader.style.display="flex";
+  loader.innerHTML='<div class="emoji">💖</div><div class="dots">•••</div>';
+
+  setTimeout(()=>{
+    loader.style.display="none";
+    finalCard.style.display="block";
+    sparkles();
+  },2000);
+}
+
+function sparkles(){
+  for(let i=0;i<14;i++){
+    const s=document.createElement("div");
+    s.className="sparkle";
+    s.innerHTML="✨";
+    s.style.top=Math.random()*100+"%";
+    s.style.left=Math.random()*100+"%";
+    s.style.animationDelay=Math.random()*3+"s";
+    finalCard.appendChild(s);
+  }
+}
+</script>
+
+</body>
+</html>
